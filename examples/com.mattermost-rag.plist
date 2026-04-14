@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Example macOS launchd agent that runs the pipeline 3x per day (08:00, 13:30, 16:30).
+
+Install:
+    cp examples/com.mattermost-rag.plist ~/Library/LaunchAgents/
+    # Edit the paths to point to your install location.
+    launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.mattermost-rag.plist
+
+Run once now:
+    launchctl kickstart -k gui/$(id -u)/com.mattermost-rag
+
+Stop:
+    launchctl bootout gui/$(id -u)/com.mattermost-rag
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.mattermost-rag</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/REPLACE/WITH/ABSOLUTE/PATH/TO/mattermost-rag/run_pipeline.sh</string>
+  </array>
+
+  <key>WorkingDirectory</key>
+  <string>/REPLACE/WITH/ABSOLUTE/PATH/TO/mattermost-rag</string>
+
+  <key>StandardOutPath</key>
+  <string>/REPLACE/WITH/ABSOLUTE/PATH/TO/mattermost-rag/data/launchd.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>/REPLACE/WITH/ABSOLUTE/PATH/TO/mattermost-rag/data/launchd.err.log</string>
+
+  <key>StartCalendarInterval</key>
+  <array>
+    <dict><key>Hour</key><integer>8</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Hour</key><integer>13</integer><key>Minute</key><integer>30</integer></dict>
+    <dict><key>Hour</key><integer>16</integer><key>Minute</key><integer>30</integer></dict>
+  </array>
+
+  <key>RunAtLoad</key>
+  <false/>
+</dict>
+</plist>

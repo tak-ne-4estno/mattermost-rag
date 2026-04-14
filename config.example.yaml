@@ -1,0 +1,21 @@
+# Optional config for digest.py — if present, overrides env vars for these fields.
+# Copy to config.yaml and edit.
+
+digest:
+  # Channels to skip entirely in the digest
+  skip_channels:
+    - "Town Square"
+    - "random"
+
+  # Channels you are expert in — the digest uses a short prompt for them
+  # (1-3 sentences, no term explanations). All other channels get a longer,
+  # term-explaining summary.
+  my_channels:
+    - "my-team-channel"
+    - "my-project-channel"
+
+  # Max channels to summarize with the LLM per run (the rest are listed briefly)
+  max_channels_to_summarize: 6
+
+  # Max digest length in characters (Mattermost post limit is ~16k)
+  max_digest_chars: 14000

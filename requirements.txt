@@ -1,0 +1,9 @@
+requests>=2.31
+sentence-transformers>=2.7
+chromadb>=0.5
+tqdm>=4.66
+python-dotenv>=1.0
+pyyaml>=6.0
+
+# Optional: only needed for mcp_server.py
+mcp>=1.0

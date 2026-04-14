@@ -1,0 +1,17 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+
+# Local data — never commit
+data/
+*.jsonl
+.env
+.env.local
+*.log
+
+# IDE
+.vscode/
+.idea/
