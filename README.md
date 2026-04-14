@@ -136,6 +136,75 @@ The digest uses two prompts:
 
 Thread structure is preserved so the model can tell a reply from a new topic.
 
+## Example output
+
+`search.py`:
+
+```
+$ python3 search.py "postgres upgrade timeline"
+
+Query: postgres upgrade timeline
+Results: 3
+
+━━━ score=0.812  @alice  in platform-ops (O)
+    2025-02-18T14:22:10+00:00
+    https://chat.example.com/main/pl/h7f3k2m9qj5btyfx8e
+
+    Team — we're targeting the PG15 upgrade window for the weekend of March 8.
+    Maintenance banner goes up Friday EOD. Read-only window ~45 min, full
+    downtime ~10 min for the switch...
+
+━━━ score=0.779  @bob  in platform-ops (O)
+    2025-02-20T09:05:44+00:00
+    https://chat.example.com/main/pl/k2d9n4p1rs7cwtxfq3
+
+    Pushed the migration runbook to the wiki. Please review by EOD Friday —
+    especially section 4 (replication slots) which is the step that bit us
+    last year.
+
+━━━ score=0.744  @carol  in platform-ops (O)
+    2025-02-22T11:41:02+00:00
+    https://chat.example.com/main/pl/m8q7t3w0ek1hdxpvnb
+
+    Ran the upgrade on staging twice. Both passed. One caveat: pg_stat_statements
+    needs to be reinstalled post-upgrade, it silently loses its history.
+```
+
+Digest post (what `digest.py` puts in your DM / Saved Messages):
+
+```
+📬 Digest  18.03 08:00 → 18.03 13:30
+📊 Posts: 47 • channels: 8 • authors: 14
+
+## 💬 What was discussed
+
+platform-ops (12)
+> Postgres 15 upgrade scheduled for the weekend of March 8: maintenance banner
+> goes up Friday EOD, read-only window ~45 min, full downtime ~10 min. Runbook
+> updated on the wiki — section 4 (replication slots) specifically flagged as
+> the risky step.
+
+frontend (8)
+> The new onboarding flow shipped to 10% of users. Early metrics: +14%
+> completion, -6s on step 2. Two bug reports about the phone-number field in
+> Safari, fix in review.
+
+incidents (5)
+> Brief spike in 5xx from the /checkout endpoint around 09:40 — root cause
+> was a bad cache key introduced in yesterday's deploy. Reverted, retros
+> tomorrow.
+
+Also active: `general` (7), `random` (4), `design-review` (3)
+
+## 📈 Top channels
+- `platform-ops` — 12
+- `frontend` — 8
+- `incidents` — 5
+...
+```
+
+*Names, channels, and IDs above are illustrative.*
+
 ## Search tips
 
 - `e5` models expect specific prefixes (`query:` / `passage:`) — the code
